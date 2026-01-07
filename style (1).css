@@ -1,0 +1,125 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f2f4f7;
+  }
+  
+  header {
+    background: #1e88e5;
+    color: white;
+    padding: 20px;
+  }
+  
+  nav {
+    background: white;
+    padding: 10px;
+    display: flex;
+    gap: 10px;
+  }
+  
+  nav button {
+    padding: 8px 14px;
+    border: none;
+    background: #1e88e5;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  
+  .view {
+    padding: 20px;
+  }
+  
+  .hidden {
+    display: none;
+  }
+  
+  .cards {
+    display: flex;
+    gap: 20px;
+  }
+  
+  .card {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    width: 200px;
+  }
+  
+  .big {
+    font-size: 28px;
+  }
+  
+  .red {
+    color: #e53935;
+  }
+  
+  .status {
+    padding: 6px;
+    color: white;
+    border-radius: 5px;
+  }
+  
+  .normal {
+    color: #43a047;
+  }
+  
+  .warning {
+    color: #f9a825;
+  }
+  
+  .critical {
+    color: #e53935;
+  }
+  
+  table {
+    width: 100%;
+    background: white;
+    border-collapse: collapse;
+  }
+  
+  td, th {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+  }
+  
+  .alert {
+    background: #fdecea;
+    padding: 15px;
+    border-radius: 8px;
+  }
+  
+  .simulation-layout {
+    display: flex;
+    gap: 40px;
+  }
+  
+  .network {
+    display: flex;
+    align-items: center;
+  }
+  
+  .pipe {
+    padding: 20px;
+    border-radius: 8px;
+    color: white;
+    text-align: center;
+    width: 120px;
+  }
+  
+  .pipe.normal { background: #43a047; }
+  .pipe.warning { background: #f9a825; }
+  .pipe.critical { background: #e53935; }
+  
+  .arrow {
+    font-size: 28px;
+    margin: 0 10px;
+  }
+  
+  .sim-card {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    width: 300px;
+  }
+  

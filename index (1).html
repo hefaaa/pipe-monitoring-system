@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Pipeline Monitoring System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Smart Pipeline Monitoring System</h1>
+  <p>Water Quality & Pipe Health Dashboard</p>
+</header>
+
+<nav>
+  <button onclick="showView('dashboard')">Dashboard</button>
+  <button onclick="showView('pipes')">Pipes</button>
+  <button onclick="showView('alerts')">Alerts</button>
+  <button onclick="showView('simulation')">Simulation</button>
+</nav>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="view">
+  <h2>Network Overview</h2>
+
+  <div class="cards">
+    <div class="card">
+      <h3>Total Segments</h3>
+      <p class="big">120</p>
+    </div>
+    <div class="card">
+      <h3>Active Alerts</h3>
+      <p class="big red" id="alertCount">1</p>
+    </div>
+    <div class="card">
+      <h3>Overall Status</h3>
+      <p class="status critical" id="overallStatus">CRITICAL</p>
+    </div>
+  </div>
+</section>
+
+<!-- PIPES -->
+<section id="pipes" class="view hidden">
+  <h2>Pipe Segments</h2>
+
+  <table>
+    <tr>
+      <th>Pipe ID</th>
+      <th>Zone</th>
+      <th>Status</th>
+      <th>Action</th>
+    </tr>
+
+    <tr>
+      <td>IN‑001</td>
+      <td>Residential</td>
+      <td class="normal">NORMAL</td>
+      <td><button onclick="openPipe('IN‑001')">View</button></td>
+    </tr>
+
+    <tr>
+      <td>IN‑002</td>
+      <td>Downtown</td>
+      <td class="critical">CRITICAL</td>
+      <td><button onclick="openPipe('IN‑002')">View</button></td>
+    </tr>
+
+    <tr>
+      <td>IN‑003</td>
+      <td>Industrial</td>
+      <td class="warning">AT RISK</td>
+      <td><button onclick="openPipe('IN‑003')">View</button></td>
+    </tr>
+  </table>
+
+  <div id="pipeDetails" class="card hidden">
+    <h3 id="pipeTitle"></h3>
+    <p>pH: <span id="ph"></span></p>
+    <p>Turbidity: <span id="turbidity"></span></p>
+    <p>TDS: <span id="tds"></span></p>
+    <p>Status: <span id="pipeStatus"></span></p>
+  </div>
+</section>
+
+<!-- ALERTS -->
+<section id="alerts" class="view hidden">
+  <h2>Active Alerts</h2>
+
+  <div class="alert critical">
+    <h3>Leak & Contamination Detected</h3>
+    <p><b>Pipe:</b> IN‑002</p>
+    <p><b>Severity:</b> HIGH</p>
+    <p><b>Time:</b> 09:45 AM</p>
+    <p><b>Area:</b> Downtown</p>
+  </div>
+</section>
+
+<!-- SIMULATION -->
+<section id="simulation" class="view hidden">
+  <h2>Network Simulation</h2>
+
+  <div class="simulation-layout">
+
+    <!-- NETWORK -->
+    <div class="network">
+      <div class="pipe normal">IN‑001<br><span>Safe</span></div>
+      <div class="arrow">→</div>
+      <div class="pipe critical">IN‑002<br><span>Contaminated</span></div>
+      <div class="arrow">→</div>
+      <div class="pipe warning">IN‑003<br><span>Risk Zone</span></div>
+    </div>
+
+    <!-- DETAILS -->
+    <div class="sim-card">
+      <h3>Simulation Summary</h3>
+      <p><b>Event:</b> Turbidity Spike</p>
+      <p><b>Cause:</b> Sewage ingress detected</p>
+
+      <hr>
+
+      <p><b>Recommended Actions</b></p>
+      <ul>
+        <li>Close Valve V‑12 (IN‑002)</li>
+        <li>Open Bypass Valve V‑7</li>
+      </ul>
+
+      <p><b>Affected Area:</b> Downtown</p>
+      <p><b>Estimated Impact:</b> 230 households</p>
+
+      <button onclick="resolve()">Mark Resolved</button>
+    </div>
+
+  </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
